@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviews - CineVerse</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <a class="navbar-brand" href="index.html">CINE<span style="color:#fff">VERSE</span></a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies.html">Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link active" href="review.html">Review</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>MOVIE <span style="color:var(--primary)">REVIEWS</span></h1>
+    <p>Share your opinion and read what others think</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section class="section">
+    <div class="container">
+      <div class="row">
+
+        <!-- REVIEW FORM (LEFT) -->
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <div class="review-form">
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:2px;margin-bottom:6px;">
+              WRITE A <span style="color:var(--primary)">REVIEW</span>
+            </h3>
+            <p style="color:#666;font-size:0.85rem;margin-bottom:28px;">Your feedback helps others find great movies.</p>
+
+            <div class="form-group">
+              <label for="movieName">Movie Title</label>
+              <input type="text" class="form-control" id="movieName" placeholder="e.g. The Dark Knight">
+            </div>
+
+            <div class="form-group">
+              <label for="userName">Your Name</label>
+              <input type="text" class="form-control" id="userName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+              <label>Your Rating</label>
+              <div class="star-rating" id="starRating">
+                <input type="radio" id="star5" name="rating" value="5">
+                <label for="star5" title="5 stars"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4" title="4 stars"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3" title="3 stars"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2" title="2 stars"><i class="fas fa-star"></i></label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1" title="1 star"><i class="fas fa-star"></i></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewText">Your Review</label>
+              <textarea class="form-control" id="reviewText" rows="5" placeholder="Tell us what you thought about this movie..."></textarea>
+            </div>
+
+            <button class="btn-primary-custom w-100" onclick="submitReview()">
+              <i class="fas fa-paper-plane mr-2"></i>Submit Review
+            </button>
+
+            <div id="successMsg" style="
+            display:none;
+            margin-top:16px;
+            background:rgba(34,170,68,0.1);
+            border:1px solid #22aa44;
+            border-radius:6px;
+            padding:14px;
+            color:#22aa44;
+            font-size:0.9rem;">
+              <i class="fas fa-check-circle mr-2"></i>
+              Your review has been submitted! Thank you.
+            </div>
+
+            <div id="errorMsg" style="
+            display:none;
+            margin-top:16px;
+            background:rgba(229,9,20,0.1);
+            border:1px solid var(--primary);
+            border-radius:6px;
+            padding:14px;
+            color:var(--primary);
+            font-size:0.9rem;">
+              <i class="fas fa-exclamation-circle mr-2"></i>
+              Please fill in all fields and select a rating.
+            </div>
+          </div>
+        </div>
+
+        <!-- EXISTING REVIEWS (RIGHT) -->
+        <div class="col-lg-7 pl-lg-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.8rem;
+            letter-spacing:2px;
+            margin:0;">
+              RECENT <span style="color:var(--primary)">REVIEWS</span>
+            </h3>
+            <span style="color:#666;font-size:0.85rem;" id="reviewCount">3 reviews</span>
+          </div>
+
+          <div id="reviewsContainer">
+
+            <div class="review-card">
+              <div class="d-flex align-items-start">
+                <div class="review-avatar mr-3">K</div>
+                <div style="flex:1;min-width:0;">
+                  <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <div>
+                      <strong style="font-size:0.95rem;">Aly aloka</strong>
+                      <span class="d-block review-stars mt-1">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                      </span>
+                    </div>
+                    <div class="text-right">
+                      <div style="font-size:0.8rem;color:var(--primary);font-weight:600;">The Dark Knight</div>
+                      <div class="review-date">2 days ago</div>
+                    </div>
+                  </div>
+                  <p class="review-text mt-2">
+                      kan gameeeelllll awe w el joker sha5syto psychopath mout
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="d-flex align-items-start">
+                <div class="review-avatar mr-3" style="background:#2244cc;">N</div>
+                <div style="flex:1;min-width:0;">
+                  <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <div>
+                      <strong style="font-size:0.95rem;">Aley Eldin</strong>
+                      <span class="d-block review-stars mt-1">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <i class="far fa-star"></i>
+                      </span>
+                    </div>
+                    <div class="text-right">
+                      <div style="font-size:0.8rem;color:var(--primary);font-weight:600;">Interstellar</div>
+                      <div class="review-date">5 days ago</div>
+                    </div>
+                  </div>
+                  <p class="review-text mt-2">
+                  haso sa3b awe w msh mest3wbo bgd , lazem akon mezaker 3shan afhmo
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="d-flex align-items-start">
+                <div class="review-avatar mr-3" style="background:#22aa44;">A</div>
+                <div style="flex:1;min-width:0;">
+                  <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <div>
+                      <strong style="font-size:0.95rem;">Aly Mohamed</strong>
+                      <span class="d-block review-stars mt-1">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                      </span>
+                    </div>
+                    <div class="text-right">
+                      <div style="font-size:0.8rem;color:var(--primary);font-weight:600;">La La Land</div>
+                      <div class="review-date">1 week ago</div>
+                    </div>
+                  </div>
+                  <p class="review-text mt-2">
+                      Gamed Mout
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end reviewsContainer -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="brand">CINE<span style="color:#fff">VERSE</span></div>
+          <p class="mt-2">Your ultimate movie destination.</p>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <p style="color:#444;
+      font-size:0.8rem;
+      text-align:center;">
+      © 2024 CineVerse · All rights reserved.
+    </p>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+
+  <script>
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 50) {
+            document.querySelector('.navbar').style.background = 'rgba(0,0,0,0.98)';
+        } else {
+            document.querySelector('.navbar').style.background = '';
+        }});
+
+function submitReview() {
+    const movie = document.getElementById('movieName').value.trim();
+    const name = document.getElementById('userName').value.trim();
+    const ratingElement = document.querySelector('input[name="rating"]:checked');
+    const rating = ratingElement ? ratingElement.value : null;
+    const text = document.getElementById('reviewText').value.trim();
+
+    if (!movie || !name || !rating || !text) {
+        document.getElementById('errorMsg').style.display = 'block';
+        document.getElementById('successMsg').style.display = 'none';
+        return;
+    }
+
+    document.getElementById('errorMsg').style.display = 'none';
+
+    let starsHtml = '';
+
+    for (let i = 1; i <= 5; i++) {
+        starsHtml += i <= parseInt(rating) ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+    }
+
+    const initial = name.charAt(0).toUpperCase();
+
+    const colors = ['#e50914','#2244cc','#22aa44','#ff8800','#aa22cc'];
+
+    const color = colors[name.length % colors.length];
+
+    const card = `
+      <div class="review-card"
+           style="animation:fadeUp 0.4s ease both;">
+        <div class="d-flex align-items-start">
+          <div class="review-avatar mr-3"
+               style="background:${color};">
+            ${initial}
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div class="d-flex
+                        justify-content-between
+                        align-items-start
+                        flex-wrap">
+              <div>
+                <strong style="font-size:0.95rem;">
+                  ${name}
+                </strong>
+                <span class="d-block review-stars mt-1">
+                  ${starsHtml}
+                </span>
+              </div>
+              <div class="text-right">
+                <div style="
+                     font-size:0.8rem;
+                     color:var(--primary);
+                     font-weight:600;">
+                  ${movie}
+                </div>
+                <div class="review-date">
+                  Just now
+                </div>
+              </div>
+            </div>
+            <p class="review-text mt-2">
+              ${text}
+            </p>
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById('reviewsContainer').insertAdjacentHTML('afterbegin', card);
+
+    const count = document.querySelectorAll('#reviewsContainer .review-card').length;
+
+    document.getElementById('reviewCount').textContent = count + ' review' + (count > 1 ? 's' : '');
+
+    document.getElementById('successMsg').style.display = 'block';
+
+    document.getElementById('movieName').value = '';
+    document.getElementById('userName').value = '';
+    document.getElementById('reviewText').value = '';
+
+    document.querySelectorAll('input[name="rating"]').forEach(function (radio) {radio.checked = false;});}
+    </script>
+</body>
+</html>

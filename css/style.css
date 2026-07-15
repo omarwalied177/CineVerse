@@ -1,0 +1,506 @@
+/* ============================================
+   CINEVERSE - Custom Stylesheet
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #e50914;
+  --dark: #0d0d0d;
+  --dark2: #141414;
+  --card-bg: #1a1a1a;
+  --gold: #f5c518;
+  --text-muted: #aaa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--dark);
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+}
+a,.btn:hover {
+  text-decoration: none !important;
+}
+/* ---- NAVBAR ---- */
+.navbar {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+  padding: 16px 30px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 999;
+  transition: background 0.3s;
+}
+.navbar.scrolled { background: rgba(0,0,0,0.98) !important; }
+.navbar-brand {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2rem;
+  color: var(--primary) !important;
+  letter-spacing: 3px;
+}
+.nav-link {
+  color: #ccc !important;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin: 0 6px;
+  transition: color 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: #fff !important; }
+.navbar-toggler { border-color: var(--primary); }
+.navbar-toggler-icon { filter: invert(1); }
+
+/* ---- HERO ---- */
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, #0d0d0d 40%, #1a0000 100%);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 70px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(229,9,20,0.15), transparent 60%);
+}
+.hero-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1;
+  letter-spacing: 4px;
+}
+.hero-title span { color: var(--primary); }
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: #bbb;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.btn-primary-custom {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 12px 32px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary-custom:hover {
+  background: #ff1a27;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(229,9,20,0.4);
+}
+.btn-outline-custom {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #555;
+  padding: 12px 32px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline-custom:hover {
+  border-color: #fff;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---- SECTIONS ---- */
+.section { padding: 80px 0; }
+.section-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  margin-bottom: 0;
+}
+.section-title span { color: var(--primary); }
+.section-divider {
+  width: 50px;
+  height: 3px;
+  background: var(--primary);
+  margin: 12px 0 40px;
+}
+
+/* ---- MOVIE CARD ---- */
+.movie-card {
+  background: var(--card-bg);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+.movie-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+.movie-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+.movie-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 30%, transparent 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.movie-card:hover .movie-card-overlay { opacity: 1; }
+.movie-card-body { padding: 14px; }
+.movie-card-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.movie-card-meta { font-size: 0.78rem; color: var(--text-muted); }
+.rating-badge {
+  background: var(--gold);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ---- CATEGORY BADGE ---- */
+.category-btn {
+  background: var(--card-bg);
+  color: #ccc;
+  border: 1px solid #333;
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.category-btn:hover, .category-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ---- STATS ---- */
+.stat-box {
+  text-align: center;
+  padding: 30px 20px;
+  border: 1px solid #222;
+  border-radius: 8px;
+  background: var(--card-bg);
+  transition: border-color 0.3s;
+}
+.stat-box:hover { border-color: var(--primary); }
+.stat-number {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  color: var(--primary);
+  line-height: 1;
+}
+.stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+
+/* ---- FOOTER ---- */
+footer {
+  background: #080808;
+  padding: 50px 0 20px;
+  border-top: 1px solid #1a1a1a;
+}
+footer .brand {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2rem;
+  color: var(--primary);
+  letter-spacing: 3px;
+}
+footer p { color: var(--text-muted); font-size: 0.85rem; }
+footer a { color: #888; text-decoration: none; font-size: 0.85rem; }
+footer a:hover { color: var(--primary); }
+.footer-divider { border-color: #222; margin: 30px 0 20px; }
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 0.9rem;
+  margin-right: 8px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.social-icon:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ---- REVIEW FORM ---- */
+.review-form {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 40px;
+  border: 1px solid #222;
+}
+.review-form .form-control {
+  background: #222;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 4px;
+  padding: 12px 16px;
+}
+.review-form .form-control:focus {
+  background: #2a2a2a;
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(229,9,20,0.2);
+}
+.review-form label { color: #bbb; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+.star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+.star-rating input { display: none; }
+.star-rating label {
+  font-size: 2rem;
+  color: #444;
+  cursor: pointer;
+  transition: color 0.2s;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 0 4px;
+}
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label { color: var(--gold); }
+
+/* ---- REVIEW CARD ---- */
+.review-card {
+  background: var(--card-bg);
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s;
+}
+.review-card:hover { border-color: #333; }
+.review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.review-stars { color: var(--gold); font-size: 0.9rem; }
+.review-text { color: #ccc; font-size: 0.9rem; line-height: 1.7; }
+.review-date { color: #555; font-size: 0.75rem; }
+
+/* ---- ABOUT ---- */
+.team-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 20px;
+  transition: transform 0.3s;
+}
+.team-card:hover { transform: translateY(-6px); }
+.team-card img { width: 100%; height: 220px; object-fit: cover; }
+.team-name { font-weight: 700; margin-top: 14px; }
+.team-role { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---- PAGE HEADER ---- */
+.page-header {
+  background: linear-gradient(to bottom, #0d0d0d, var(--dark2));
+  padding: 140px 0 60px;
+  text-align: center;
+  position: relative;
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+}
+.page-header h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 5px;
+}
+.page-header p { color: var(--text-muted); }
+
+/* ---- SEARCH BAR ---- */
+.search-bar .form-control {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 4px 0 0 4px;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+}
+.search-bar .form-control:focus {
+  border-color: var(--primary);
+  box-shadow: none;
+  background: #222;
+  color: #fff;
+}
+.search-bar .btn { border-radius: 0 4px 4px 0; background: var(--primary); border: none; padding: 0 20px; }
+.search-bar .btn:hover { background: #ff1a27; }
+
+/* ---- MOVIE DETAIL ---- */
+.movie-detail-poster {
+  border-radius: 10px;
+  width: 100%;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+}
+.genre-tag {
+  background: #222;
+  border: 1px solid #333;
+  color: #ccc;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  display: inline-block;
+  margin: 3px;
+}
+.info-row { padding: 12px 0; border-bottom: 1px solid #1a1a1a; }
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-value { font-weight: 600; }
+.big-rating {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* ---- UTILITY ---- */
+.text-red { color: var(--primary); }
+.text-gold { color: var(--gold); }
+.bg-dark2 { background: var(--dark2); }
+.animate-fade { animation: fadeUp 0.6s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- RESPONSIVE FIXES ---- */
+
+/* Hero buttons side by side on mobile with wrap */
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-btns .btn-primary-custom,
+.hero-btns .btn-outline-custom {
+  margin: 0;
+}
+
+/* Prevent text overflow in review cards */
+.review-text {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Movie card title on small screens */
+@media (max-width: 575px) {
+  .movie-card img,
+  .movie-card > div > div[style*="height:320px"],
+  .movie-card > div > div[style*="height:300px"] {
+    height: 220px !important;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+  .review-form {
+    padding: 24px 16px;
+  }
+  .stat-number {
+    font-size: 2.2rem;
+  }
+  .page-header {
+    padding: 120px 0 40px;
+  }
+}
+
+/* Navbar toggler fix - ensure icon visible */
+.navbar-toggler {
+  padding: 6px 10px;
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  filter: none;
+}
+
+/* Mobile collapsed navbar background */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(10,10,10,0.98);
+    padding: 16px;
+    border-radius: 0 0 8px 8px;
+    margin-top: 8px;
+  }
+  .navbar-nav .nav-item {
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .navbar-nav .nav-item:last-child {
+    border-bottom: none;
+  }
+  .navbar-nav .ml-3 {
+    margin-left: 0 !important;
+    margin-top: 12px;
+  }
+}
+
+/* Movie detail responsive */
+@media (max-width: 767px) {
+  .movie-detail-poster {
+    max-width: 200px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* Ensure category-btn link styled like button */
+a.category-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #ccc;
+}
+a.category-btn:hover {
+  color: #fff;
+  text-decoration: none;
+}
