@@ -1,0 +1,386 @@
+<!--HTML 5-->
+<!DOCTYPE html>
+<!--Language-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>CineVerse - Your Movie Universe</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!--Font Awesome-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg">
+    <a class="navbar-brand" href="index.html">CINE<span style="color:#fff">VERSE</span></a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies.html">Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="review.html">Review</a></li>
+        <li class="nav-item ml-3">
+          <a href="movies.html" class="btn-primary-custom" style="padding:8px 20px;font-size:0.78rem;">
+            <i class="fas fa-play mr-1"></i> Browse
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 animate-fade">
+          <p class="hero-subtitle mb-3">Welcome to the Universe of Cinema</p>
+          <h1 class="hero-title">
+            DISCOVER<br>
+            <span>GREAT</span><br>
+            MOVIES
+          </h1>
+          <p class="mt-4 mb-4" style="color:#aaa; font-size:1.05rem; max-width:480px;">
+            Explore thousands of films across every genre. Find your next favorite movie, read reviews, and share your thoughts with fellow cinephiles.
+          </p>
+          <div class="hero-btns">
+            <a href="movies.html" class="btn-primary-custom">
+              <i class="fas fa-film mr-2"></i>Explore Movies
+            </a>
+            <a href="review.html" class="btn-outline-custom">
+              <i class="fas fa-star mr-2"></i>Write Review
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center" style="position:relative;">
+          <div style="position:relative; height:500px;">
+            <div style="
+            position:absolute;
+            top:0;
+            right:60px;
+            width:160px;
+            height:240px;
+            background:linear-gradient(135deg,#1a0a0a,#3a0a0a); 
+            border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.8); 
+            border:1px solid #333;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transform:rotate(-5deg);">
+              <i class="fas fa-film" style="font-size:3rem;color:#e50914;opacity:0.5;"></i>
+            </div>
+            <div style="
+            position:absolute;
+            top:80px;
+            right:0;
+            width:180px;
+            height:270px;
+            background:linear-gradient(135deg,#0a1a0a,#0a2a1a);
+            border-radius:8px;
+            box-shadow:0 20px 60px rgba(0,0,0,0.8);
+            border:1px solid #333;
+            display:flex;
+            align-items:center;
+            justify-content:center;">
+              <i class="fas fa-video" style="font-size:3rem;color:#f5c518;opacity:0.5;"></i>
+            </div>
+            <div style="
+            position:absolute;
+            top:180px;
+            right:140px;
+            width:200px;
+            height:290px;
+            background:linear-gradient(135deg,#0a0a1a,#1a0a2a);
+            border-radius:8px;
+            box-shadow:0 20px 60px rgba(0,0,0,0.8);
+            border:1px solid #444;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            z-index:2;">
+              <i class="fas fa-camera" style="font-size:3.5rem;color:#fff;opacity:0.3;"></i>
+            </div>
+            <div style="position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            z-index:10;">
+              <div style="width:70px;
+              height:70px;
+              background:var(--primary);
+              border-radius:50%;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              box-shadow:0 0 40px rgba(229,9,20,0.6);
+              cursor:pointer;">
+                <i class="fas fa-play" style="color:#fff;font-size:1.3rem;margin-left:4px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section style="padding:50px 0; background:var(--dark2); border-top:1px solid #1a1a1a; border-bottom:1px solid #1a1a1a;">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-6 col-md-3 mb-3 mb-md-0">
+          <div class="stat-box">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Movies</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3 mb-md-0">
+          <div class="stat-box">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Genres</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-box">
+            <div class="stat-number">500K</div>
+            <div class="stat-label">Reviews</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-box">
+            <div class="stat-number">99K</div>
+            <div class="stat-label">Members</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED MOVIES ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-start flex-wrap mb-4">
+        <div>
+          <h2 class="section-title">FEATURED <span>MOVIES</span></h2>
+          <div class="section-divider"></div>
+        </div>
+        <a href="movies.html" class="btn-outline-custom" style="margin-top:10px;">View All</a>
+      </div>
+      <div class="row">
+        <!-- Card 1 - The Dark Knight -->
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
+            <div class="movie-card">
+              <div style="position:relative;">
+                <img src="Images/dark-knight.webp" alt="The Dark Knight" style="width:100%;height:320px;object-fit:cover;">
+                <div class="movie-card-overlay">
+                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.0</span>
+                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Action · 2h 32m</p>
+                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Christopher Nolan</p>
+                </div>
+              </div>
+              <div class="movie-card-body">
+                <div class="movie-card-title">The Dark Knight</div>
+                <div class="movie-card-meta">Action · 2008</div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Card 2 - Interstellar -->
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
+            <div class="movie-card">
+              <div style="position:relative;">
+                <img src="Images/interstellar.webp" alt="Interstellar" style="width:100%;height:320px;object-fit:cover;">
+                <div class="movie-card-overlay">
+                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>8.7</span>
+                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Sci-Fi · 2h 49m</p>
+                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Christopher Nolan</p>
+                </div>
+              </div>
+              <div class="movie-card-body">
+                <div class="movie-card-title">Interstellar</div>
+                <div class="movie-card-meta">Sci-Fi · 2014</div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Card 3 - The Shawshank Redemption -->
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
+            <div class="movie-card">
+              <div style="position:relative;">
+                <img src="Images/shawshank.webp" alt="The Shawshank Redemption" style="width:100%;height:320px;object-fit:cover;">
+                <div class="movie-card-overlay">
+                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.3</span>
+                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Drama · 2h 22m</p>
+                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Frank Darabont</p>
+                </div>
+              </div>
+              <div class="movie-card-body">
+                <div class="movie-card-title">The Shawshank Redemption</div>
+                <div class="movie-card-meta">Drama · 1994</div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Card 4 - The Godfather -->
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
+            <div class="movie-card">
+              <div style="position:relative;">
+                <img src="Images/godfather.jpg" alt="The Godfather" style="width:100%;height:320px;object-fit:cover;">
+                <div class="movie-card-overlay">
+                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.2</span>
+                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Crime · 2h 55m</p>
+                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Francis Ford Coppola</p>
+                </div>
+              </div>
+              <div class="movie-card-body">
+                <div class="movie-card-title">The Godfather</div>
+                <div class="movie-card-meta">Crime · 1972</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORIES PREVIEW ==================== -->
+  <section class="section bg-dark2">
+    <div class="container">
+      <h2 class="section-title text-center">BROWSE BY <span>GENRE</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <div class="text-center mt-4">
+        <a href="movies.html?cat=action" class="category-btn">Action</a>
+        <a href="movies.html?cat=romantic" class="category-btn">Romantic</a>
+        <a href="movies.html?cat=drama" class="category-btn">Drama</a>
+        <a href="movies.html?cat=comedy" class="category-btn">Comedy</a>
+        <a href="movies.html?cat=horror" class="category-btn">Horror</a>
+        <a href="movies.html?cat=scifi" class="category-btn">Sci-Fi</a>
+        <a href="movies.html?cat=thriller" class="category-btn">Thriller</a>
+        <a href="movies.html?cat=animation" class="category-btn">Animation</a>
+        <a href="movies.html?cat=documentary" class="category-btn">Documentary</a>
+      </div>
+
+      <!-- FEATURED TRAILER -->
+      <div class="mt-5">
+        <h4 class="mb-3" style="font-family:'Bebas Neue',cursive; letter-spacing:2px;">FEATURED <span class="text-red">TRAILER</span></h4>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div style="background:#111; border-radius:10px; overflow:hidden; border:1px solid #222;">
+              <video controls width="100%" style="display:block;" poster="">
+                <source src="Videos/trailer.mp4" type="video/mp4">
+                Your browser does not support the video element.
+              </video>
+              <div style="padding:16px 20px; background:#111;">
+                <strong>Official Trailer — The Dark Knight (2008)</strong>
+                <p style="color:#666;font-size:0.8rem;margin:4px 0 0;">Christopher Nolan · Warner Bros. Pictures</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIO SECTION -->
+      <div class="mt-5">
+        <h4 class="mb-3" style="font-family:'Bebas Neue',cursive; letter-spacing:2px;">SOUNDTRACK <span class="text-red">PREVIEW</span></h4>
+        <div style="background:var(--card-bg); border-radius:10px; padding:24px; border:1px solid #222; max-width:500px;">
+          <div class="d-flex align-items-center mb-3">
+            <div style="width:50px;height:50px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-right:16px;flex-shrink:0;">
+              <i class="fas fa-music" style="font-size:1.3rem;"></i>
+            </div>
+            <div>
+              <div style="font-weight:700;">Hans Zimmer — Why So Serious?</div>
+              <div style="color:#666;font-size:0.8rem;">The Dark Knight OST</div>
+            </div>
+          </div>
+          <audio controls style="width:100%;">
+            <source src="Audios/why-so-serious.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="section" style="background:linear-gradient(135deg,#0d0d0d,#1a0000);">
+    <div class="container text-center">
+      <h2 class="section-title">SHARE YOUR <span>REVIEW</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p style="color:#aaa; max-width:500px; margin:0 auto 30px;">Watched something great? Tell the world. Your review helps millions of movie lovers find their next favorite film.</p>
+      <a href="review.html" class="btn-primary-custom">
+        <i class="fas fa-pen mr-2"></i>Write a Review
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="brand">CINE<span style="color:#fff">VERSE</span></div>
+          <p class="mt-3">Your ultimate destination for movies, reviews, and cinematic experiences. Discover, rate, and share the films you love.</p>
+          <div class="mt-3">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <p style="color:#fff;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Navigate</p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="movies.html">Movies</a></li>
+            <li class="mb-2"><a href="about.html">About Us</a></li>
+            <li class="mb-2"><a href="review.html">Review</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 mb-4">
+          <p style="color:#fff;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Genres</p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="movies.html?cat=action">Action</a></li>
+            <li class="mb-2"><a href="movies.html?cat=romantic">Romantic</a></li>
+            <li class="mb-2"><a href="movies.html?cat=drama">Drama</a></li>
+            <li class="mb-2"><a href="movies.html?cat=scifi">Sci-Fi</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <p style="color:#fff;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">About CineVerse</p>
+          <p style="font-size:0.85rem;">A web design project by students of Ain Shams University, Faculty of Computer and Information Sciences.</p>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex justify-content-between flex-wrap">
+        <p style="color:#444;font-size:0.8rem;">© 2024 CineVerse. All rights reserved.</p>
+        <p style="color:#444;font-size:0.8rem;">Built with Bootstrap 4 · Ain Shams University</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+
+ <script>
+   window.addEventListener('scroll', function () {
+    if (window.scrollY > 50) {
+        document.querySelector('.navbar').style.background = 'rgba(0,0,0,0.98)';
+    } else {
+        document.querySelector('.navbar').style.background = '';
+    }
+});
+  </script>
+
+
+</body>
+</html>
