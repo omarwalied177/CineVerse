@@ -253,6 +253,44 @@ function submitReview() {
 
     document.getElementById('errorMsg').style.display = 'none';
 
+    // Stars on this page are 1-5; the database stores 1-10.
+    const score = parseInt(rating, 10) * 2;
+
+    const saved = fetch((window.CINEVERSE_API || '') + '/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ movieTitle: movie, author: name, rating: score, body: text }),
+    }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok) throw new Error(data.message || 'Could not save the review');
+            return data;
+        });
+    });
+
+    saved.then(function () {
+        renderCard(movie, name, rating, text, 'Just now');
+        showSuccess('Review posted.');
+    }).catch(function (err) {
+        // Still show the card so the visitor sees their words, but say plainly
+        // that it was not stored.
+        renderCard(movie, name, rating, text, 'Not saved');
+        showSuccess('Saved on this page only: ' + err.message + '. Start the API (npm start in server/) to store reviews.');
+    });
+
+    document.getElementById('movieName').value = '';
+    document.getElementById('userName').value = '';
+    document.getElementById('reviewText').value = '';
+
+    document.querySelectorAll('input[name="rating"]').forEach(function (radio) {radio.checked = false;});
+}
+
+function showSuccess(message) {
+    const el = document.getElementById('successMsg');
+    el.textContent = message;
+    el.style.display = 'block';
+}
+
+function renderCard(movie, name, rating, text, when) {
     let starsHtml = '';
 
     for (let i = 1; i <= 5; i++) {
@@ -280,7 +318,7 @@ function submitReview() {
                         flex-wrap">
               <div>
                 <strong style="font-size:0.95rem;">
-                  ${name}
+                  ${escapeText(name)}
                 </strong>
                 <span class="d-block review-stars mt-1">
                   ${starsHtml}
@@ -291,15 +329,15 @@ function submitReview() {
                      font-size:0.8rem;
                      color:var(--primary);
                      font-weight:600;">
-                  ${movie}
+                  ${escapeText(movie)}
                 </div>
                 <div class="review-date">
-                  Just now
+                  ${escapeText(when)}
                 </div>
               </div>
             </div>
             <p class="review-text mt-2">
-              ${text}
+              ${escapeText(text)}
             </p>
           </div>
         </div>
@@ -310,14 +348,12 @@ function submitReview() {
     const count = document.querySelectorAll('#reviewsContainer .review-card').length;
 
     document.getElementById('reviewCount').textContent = count + ' review' + (count > 1 ? 's' : '');
+}
 
-    document.getElementById('successMsg').style.display = 'block';
-
-    document.getElementById('movieName').value = '';
-    document.getElementById('userName').value = '';
-    document.getElementById('reviewText').value = '';
-
-    document.querySelectorAll('input[name="rating"]').forEach(function (radio) {radio.checked = false;});}
+function escapeText(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+});}
     </script>
 </body>
 </html>

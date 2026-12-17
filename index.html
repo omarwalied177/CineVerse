@@ -171,84 +171,9 @@
         </div>
         <a href="movies.html" class="btn-outline-custom" style="margin-top:10px;">View All</a>
       </div>
-      <div class="row">
-        <!-- Card 1 - The Dark Knight -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/dark-knight.webp" alt="The Dark Knight" style="width:100%;height:320px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.0</span>
-                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Action · 2h 32m</p>
-                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Christopher Nolan</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">The Dark Knight</div>
-                <div class="movie-card-meta">Action · 2008</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- Card 2 - Interstellar -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/interstellar.webp" alt="Interstellar" style="width:100%;height:320px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>8.7</span>
-                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Sci-Fi · 2h 49m</p>
-                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Christopher Nolan</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">Interstellar</div>
-                <div class="movie-card-meta">Sci-Fi · 2014</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- Card 3 - The Shawshank Redemption -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/shawshank.webp" alt="The Shawshank Redemption" style="width:100%;height:320px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.3</span>
-                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Drama · 2h 22m</p>
-                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Frank Darabont</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">The Shawshank Redemption</div>
-                <div class="movie-card-meta">Drama · 1994</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- Card 4 - The Godfather -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/godfather.jpg" alt="The Godfather" style="width:100%;height:320px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.2</span>
-                  <p style="font-size:0.8rem;color:#ccc;margin:0;">Crime · 2h 55m</p>
-                  <p style="font-size:0.78rem;color:#aaa;margin:4px 0 0;">Dir. Francis Ford Coppola</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">The Godfather</div>
-                <div class="movie-card-meta">Crime · 1972</div>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
+      <!-- Filled from the API by js/cineverse.js; falls back to the bundled snapshot. -->
+      <div class="row" id="featuredRow"></div>
+      <p id="dataSourceNote" style="display:none;color:#777;font-size:0.85rem;text-align:center;margin-top:1rem;"></p>
     </div>
   </section>
 
@@ -370,6 +295,8 @@
   <script src="js/jquery.min.js"></script>
   <script src="js/popper.min.js"></script>
   <script src="js/bootstrap.min.js"></script>
+  <script src="js/movies-data.js"></script>
+  <script src="js/cineverse.js"></script>
 
  <script>
    window.addEventListener('scroll', function () {
@@ -379,6 +306,15 @@
         document.querySelector('.navbar').style.background = '';
     }
 });
+
+   // Featured films come from the catalogue, highest rated first.
+   CineVerse.loadMovies().then(function (result) {
+     var featured = result.movies.filter(function (m) { return m.featured; }).slice(0, 4);
+     document.getElementById('featuredRow').innerHTML = featured.map(function (m) {
+       return CineVerse.card(m);
+     }).join('');
+     CineVerse.showSourceNote(result.source);
+   });
   </script>
 
 

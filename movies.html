@@ -62,152 +62,14 @@
         <button class="category-btn" onclick="filterCategory('thriller', this)">Thriller</button>
         <button class="category-btn" onclick="filterCategory('animation', this)">Animation</button>
       </div>
-      <!-- MOVIES GRID -->
+      <!-- MOVIES GRID (filled from the API, see js/cineverse.js) -->
       <div class="row" id="moviesGrid">
-        <!-- ACTION -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="action" data-title="the dark knight">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/dark-knight.webp" alt="The Dark Knight" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.0</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">2h 32m · Christopher Nolan</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">The Dark Knight</div>
-                <div class="movie-card-meta">Action · 2008</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="action" data-title="mad max fury road">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/mad-max.jpg" alt="Mad Max: Fury Road" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>8.1</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">2h · George Miller</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">Mad Max: Fury Road</div>
-                <div class="movie-card-meta">Action · 2015</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- ROMANTIC -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="romantic" data-title="titanic">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/titanic.webp" alt="Titanic" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>7.9</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">3h 14m · James Cameron</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">Titanic</div>
-                <div class="movie-card-meta">Romantic · 1997</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="romantic" data-title="la la land">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/lalaland.webp" alt="La La Land" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>8.0</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">2h 8m · Damien Chazelle</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">La La Land</div>
-                <div class="movie-card-meta">Romantic · 2016</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- DRAMA -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="drama" data-title="the shawshank redemption">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/shawshank.webp" alt="The Shawshank Redemption" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.3</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">2h 22m · Frank Darabont</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">The Shawshank Redemption</div>
-                <div class="movie-card-meta">Drama · 1994</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- SCI-FI -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="scifi" data-title="interstellar">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/interstellar.webp" alt="Interstellar" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>8.7</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">2h 49m · Christopher Nolan</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">Interstellar</div>
-                <div class="movie-card-meta">Sci-Fi · 2014</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- HORROR -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="horror" data-title="the conjuring">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/conjuring.webp" alt="The Conjuring" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>7.5</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">1h 52m · James Wan</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">The Conjuring</div>
-                <div class="movie-card-meta">Horror · 2013</div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <!-- ANIMATION -->
-        <div class="col-6 col-md-4 col-lg-3 mb-4 movie-item" data-category="animation" data-title="spirited away">
-          <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-            <div class="movie-card">
-              <div style="position:relative;">
-                <img src="Images/spirited-away.webp" alt="Spirited Away" style="width:100%;height:300px;object-fit:cover;">
-                <div class="movie-card-overlay">
-                  <span class="rating-badge mb-2"><i class="fas fa-star mr-1"></i>9.3</span>
-                  <p style="font-size:0.78rem;color:#ccc;margin:0;">2h 5m · Hayao Miyazaki</p>
-                </div>
-              </div>
-              <div class="movie-card-body">
-                <div class="movie-card-title">Spirited Away</div>
-                <div class="movie-card-meta">Animation · 2001</div>
-              </div>
-            </div>
-          </a>
+        <div class="col-12 text-center py-5" id="loadingMsg">
+          <p style="color:#777;">Loading movies...</p>
         </div>
       </div>
-      <!-- end moviesGrid -->
+
+      <p id="dataSourceNote" style="display:none;color:#777;font-size:0.85rem;text-align:center;margin-top:1rem;"></p>
 
       <!-- No results message -->
       <div id="noResults" style="display:none;" class="text-center py-5">
@@ -235,6 +97,8 @@
   <script src="js/popper.min.js"></script>
   <script src="js/bootstrap.min.js"></script>
 
+  <script src="js/movies-data.js"></script>
+  <script src="js/cineverse.js"></script>
   <script>
     // Navbar scroll
     window.addEventListener('scroll', function () {
@@ -247,48 +111,34 @@
         }
     });
 
-    // Category Films
-    function filterCategory(cat, btn) {
-      document.querySelectorAll('.category-btn').forEach(el => {
-        el.classList.remove('active');}); 
-      btn.classList.add('active');
+    // The catalogue comes from the API (js/cineverse.js falls back to the bundled
+    // snapshot when the API is not running). Search and the category buttons
+    // filter the list in the browser.
+    let allMovies = [];
+    let activeCategory = 'all';
 
-      const items = document.querySelectorAll('.movie-item');
-      let visible = 0;
-      items.forEach(item => {
-        if (cat === 'all' || item.dataset.category === cat) {
-          item.style.display = '';
-          visible++;
-        } else {
-          item.style.display = 'none';
-        }});
+    function renderMovies() {
+      const grid = document.getElementById('moviesGrid');
+      const filtered = CineVerse.search(CineVerse.byCategory(allMovies, activeCategory),
+        document.getElementById('searchInput').value);
 
-      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+      grid.innerHTML = filtered.map(m => CineVerse.card(m)).join('');
+      document.getElementById('noResults').style.display = filtered.length ? 'none' : 'block';
     }
 
-    // Search Filter
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMovies();
+    }
+
     function filterMovies() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-      
-      let visible = 0;
-      document.querySelectorAll('.movie-item').forEach(item => {
-        if (item.dataset.title.includes(query)) {
-          item.style.display = '';
-          visible++;
-        } else {
-          item.style.display = 'none';
-        }
-      });
-
-      document.querySelectorAll('.category-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      document.querySelector('.category-btn')
-        .classList.add('active');
-
-      document.getElementById('noResults').style.display =
-        visible === 0 ? 'block' : 'none';
+      activeCategory = 'all';
+      document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+      const first = document.querySelector('.category-btn');
+      if (first) first.classList.add('active');
+      renderMovies();
     }
 
     document.getElementById('searchInput')
@@ -296,15 +146,17 @@
         if (e.key === 'Enter') filterMovies();
       });
 
+    CineVerse.loadMovies().then(result => {
+      allMovies = result.movies;
+      CineVerse.showSourceNote(result.source);
 
-    // Check URL for category param
-    const urlParams = new URLSearchParams(window.location.search);
-    const cat = urlParams.get('cat');
-
-    if (cat) {
-      const btn = document.querySelector(`.category-btn[onclick*="${cat}"]`);
-      if (btn) filterCategory(cat, btn);
-    }
+      const cat = new URLSearchParams(window.location.search).get('cat');
+      if (cat) {
+        const btn = document.querySelector(`.category-btn[onclick*="${cat}"]`);
+        if (btn) { activeCategory = cat; document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active')); btn.classList.add('active'); }
+      }
+      renderMovies();
+    });
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Dark Knight - CineVerse</title>
+  <title>Movie - CineVerse</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -32,7 +32,7 @@
   position:relative;
   overflow:hidden;
   margin-top:0;">
-    <img src="Images/dark-knight.webp" alt="The Dark Knight backdrop"
+    <img id="backdropImg" src="Images/dark-knight.webp" alt=""
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;">
   </div>
 
@@ -43,84 +43,77 @@
 
         <!-- POSTER -->
         <div class="col-md-3 mb-4">
-          <img src="Images/dark-knight.webp" alt="The Dark Knight Poster" class="movie-detail-poster">
+          <img id="posterImg" src="Images/dark-knight.webp" alt="Poster" class="movie-detail-poster">
         </div>
 
         <!-- INFO -->
         <div class="col-md-9 pl-md-5 pt-3 pt-md-5">
-          <div class="mb-2">
+          <div class="mb-2" id="genreTags">
             <span class="genre-tag">Action</span>
-            <span class="genre-tag">Crime</span>
-            <span class="genre-tag">Drama</span>
           </div>
-          <h1 style="font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:3px;line-height:1;">
-            THE DARK KNIGHT
+          <h1 id="movieTitle" style="font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:3px;line-height:1;">
+            LOADING
           </h1>
-          <p style="color:#888;font-size:0.9rem;">2008 · 2h 32m · PG-13 · English</p>
+          <p id="movieMeta" style="color:#888;font-size:0.9rem;">&nbsp;</p>
 
           <div class="d-flex align-items-center mb-4 flex-wrap" style="gap:16px;">
             <div>
-              <div class="big-rating">8.5</div>
+              <div class="big-rating" id="bigRating">-</div>
               <div style="color:#aaa;font-size:0.75rem;">IMDb Rating</div>
-              <div class="text-gold">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-              </div>
+              <div class="text-gold" id="bigStars"></div>
             </div>
             <div class="d-flex flex-wrap" style="gap:10px;">
               <a href="review.html" class="btn-primary-custom">
                 <i class="fas fa-pen mr-1"></i>Write Review
               </a>
-              <button class="btn-outline-custom">
+              <button class="btn-outline-custom" type="button" id="saveBtn">
                 <i class="fas fa-bookmark mr-1"></i>Save
               </button>
             </div>
           </div>
 
-          <p style="color:#ccc;line-height:1.8;max-width:600px;">
-            When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.
-          </p>
+          <p id="movieSynopsis" style="color:#ccc;line-height:1.8;max-width:600px;"></p>
 
           <!-- INFO TABLE -->
           <div class="mt-4" style="max-width:500px;">
             <div class="info-row row">
               <div class="col-4 info-label">Director</div>
-              <div class="col-8 info-value">Christopher Nolan</div>
+              <div class="col-8 info-value" id="infoDirector">-</div>
             </div>
             <div class="info-row row">
               <div class="col-4 info-label">Cast</div>
-              <div class="col-8 info-value">Christian Bale, Heath Ledger, Aaron Eckhart</div>
+              <div class="col-8 info-value" id="infoCast">-</div>
             </div>
             <div class="info-row row">
               <div class="col-4 info-label">Release</div>
-              <div class="col-8 info-value">July 18, 2008</div>
+              <div class="col-8 info-value" id="infoRelease">-</div>
             </div>
             <div class="info-row row">
               <div class="col-4 info-label">Language</div>
-              <div class="col-8 info-value">English</div>
+              <div class="col-8 info-value" id="infoLanguage">-</div>
             </div>
             <div class="info-row row">
               <div class="col-4 info-label">Box Office</div>
-              <div class="col-8 info-value">$1.005 Billion</div>
+              <div class="col-8 info-value" id="infoBoxOffice">-</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- TRAILER -->
-      <div class="mt-5">
+      <!-- TRAILER (only for films that have one) -->
+      <div class="mt-5" id="trailerSection" style="display:none;">
         <h3 style="font-family:'Bebas Neue',cursive;letter-spacing:2px;">OFFICIAL <span class="text-red">TRAILER</span></h3>
         <div class="section-divider"></div>
         <div style="background:#111;border-radius:10px;overflow:hidden;border:1px solid #222;max-width:800px;">
-          <video controls width="100%" style="display:block;">
-            <source src="Videos/dark-knight-trailer.mp4" type="video/mp4">
+          <video controls width="100%" style="display:block;" id="trailerVideo">
+            <source src="" type="video/mp4">
             Your browser does not support the video element.
           </video>
         </div>
       </div>
 
-      <!-- SOUNDTRACK -->
-      <div class="mt-5">
+      <!-- SOUNDTRACK (only for films that have one) -->
+      <div class="mt-5" id="soundtrackSection" style="display:none;">
         <h3 style="font-family:'Bebas Neue',cursive;letter-spacing:2px;">MOVIE <span class="text-red">SOUNDTRACK</span></h3>
         <div class="section-divider"></div>
         <div style="background:var(--card-bg);border-radius:10px;padding:24px;border:1px solid #222;max-width:500px;">
@@ -129,101 +122,59 @@
               <i class="fas fa-music"></i>
             </div>
             <div>
-              <strong>Why So Serious?</strong>
-              <div style="color:#666;font-size:0.8rem;">Hans Zimmer · The Dark Knight OST</div>
+              <strong id="soundtrackTitle">-</strong>
+              <div style="color:#666;font-size:0.8rem;" id="soundtrackArtist">-</div>
             </div>
           </div>
-          <audio controls style="width:100%;">
-            <source src="Audios/why-so-serious.mp3" type="audio/mpeg">
+          <audio controls style="width:100%;" id="soundtrackAudio">
+            <source src="" type="audio/mpeg">
             Your browser does not support the audio element.
           </audio>
         </div>
       </div>
 
       <!-- SIMILAR MOVIES -->
-<div class="mt-5">
-  <h3 style="font-family:'Bebas Neue',cursive;letter-spacing:2px;">SIMILAR <span class="text-red">MOVIES</span></h3>
-  <div class="section-divider"></div>
-  <div class="row">
-
-    <!-- Batman Begins -->
-    <div class="col-6 col-md-3 mb-3">
-      <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-        <div class="movie-card">
-          <div style="height:200px;overflow:hidden;">
-            <img
-              src="Images/batmanbegins.webp"
-              alt="Batman Begins"
-              style="width:100%;height:100%;object-fit:cover;display:block;"
-            />
-          </div>
-          <div class="movie-card-body">
-            <div class="movie-card-title">Batman Begins</div>
-            <div class="movie-card-meta">Action · 2005</div>
-          </div>
-        </div>
-      </a>
-    </div>
-
-    <!-- Inception -->
-    <div class="col-6 col-md-3 mb-3">
-      <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-        <div class="movie-card">
-          <div style="height:200px;overflow:hidden;">
-            <img
-              src="Images/inception.webp"
-              alt="Inception"
-              style="width:100%;height:100%;object-fit:cover;display:block;"
-            />
-          </div>
-          <div class="movie-card-body">
-            <div class="movie-card-title">Inception</div>
-            <div class="movie-card-meta">Sci-Fi · 2010</div>
-          </div>
-        </div>
-      </a>
-    </div>
-
-    <!-- Joker -->
-    <div class="col-6 col-md-3 mb-3">
-      <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-        <div class="movie-card">
-          <div style="height:200px;overflow:hidden;">
-            <img
-              src="Images/joker.webp"
-              alt="Joker"
-              style="width:100%;height:100%;object-fit:cover;display:block;"
-            />
-          </div>
-          <div class="movie-card-body">
-            <div class="movie-card-title">Joker</div>
-            <div class="movie-card-meta">Crime · 2019</div>
-          </div>
-        </div>
-      </a>
-    </div>
-
-<!-- The Dark Knight Rises -->
-<div class="col-6 col-md-3 mb-3">
-  <a href="movie-detail.html" style="text-decoration:none;color:inherit;">
-    <div class="movie-card">
-      <div style="height:200px;overflow:hidden;">
-        <img
-          src="Images/the_dark_knight_rises.webp"
-          alt="The Dark Knight Rises"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        />
+      <div class="mt-5">
+        <h3 style="font-family:'Bebas Neue',cursive;letter-spacing:2px;">SIMILAR <span class="text-red">MOVIES</span></h3>
+        <div class="section-divider"></div>
+        <div class="row" id="similarRow"></div>
       </div>
-      <div class="movie-card-body">
-        <div class="movie-card-title">The Dark Knight Rises</div>
-        <div class="movie-card-meta">Action · 2012</div>
-      </div>
-    </div>
-  </a>
-</div>
 
-  </div>
-</div>
+      <!-- REVIEWS -->
+      <div class="mt-5">
+        <h3 style="font-family:'Bebas Neue',cursive;letter-spacing:2px;">VIEWER <span class="text-red">REVIEWS</span></h3>
+        <div class="section-divider"></div>
+        <div id="reviewsList"></div>
+
+        <div class="mt-4" style="max-width:560px;">
+          <h5 style="font-family:'Bebas Neue',cursive;letter-spacing:1px;">Write a review</h5>
+          <div id="reviewFormError" class="alert alert-danger" style="display:none;background:#2a0a0a;border-color:#5a1a1a;color:#ff8a8a;"></div>
+          <div id="reviewFormSuccess" class="alert alert-success" style="display:none;background:#0a2a10;border-color:#1a5a25;color:#8affa0;"></div>
+          <div class="form-group">
+            <input type="text" class="form-control" id="reviewAuthor" placeholder="Your name" maxlength="60">
+          </div>
+          <div class="form-group">
+            <select class="form-control" id="reviewRating">
+              <option value="10">10 - Masterpiece</option>
+              <option value="9">9 - Excellent</option>
+              <option value="8" selected>8 - Very good</option>
+              <option value="7">7 - Good</option>
+              <option value="6">6 - Fine</option>
+              <option value="5">5 - Average</option>
+              <option value="4">4 - Weak</option>
+              <option value="3">3 - Poor</option>
+              <option value="2">2 - Bad</option>
+              <option value="1">1 - Terrible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea class="form-control" id="reviewBody" rows="4" maxlength="2000" placeholder="What did you think of the film?"></textarea>
+          </div>
+          <button class="btn-primary-custom" type="button" id="reviewSubmit">
+            <i class="fas fa-paper-plane mr-1"></i>Post review
+          </button>
+        </div>
+      </div>
 
     </div>
   </section>
@@ -251,18 +202,163 @@
   <script src="js/jquery.min.js"></script>
   <script src="js/popper.min.js"></script>
   <script src="js/bootstrap.min.js"></script>
-
+  <script src="js/movies-data.js"></script>
+  <script src="js/cineverse.js"></script>
   <script>
-  window.addEventListener('scroll', function () {
+    window.addEventListener('scroll', function () {
         if (window.scrollY > 50) {
-            document.querySelector('.navbar')
-                .style.background = 'rgba(0,0,0,0.98)';
+            document.querySelector('.navbar').style.background = 'rgba(0,0,0,0.98)';
         } else {
-            document.querySelector('.navbar')
-                .style.background = '';
+            document.querySelector('.navbar').style.background = '';
         }
-  });
+    });
+
+    // The page reads its film from the API by slug: movie-detail.html?movie=inception
+    // Without the API it uses the bundled snapshot and drops the review list.
+    const slug = new URLSearchParams(window.location.search).get('movie') || 'the-dark-knight';
+    let currentMovie = null;
+    let apiLive = false;
+
+    // SQLite stores "YYYY-MM-DD HH:MM:SS" in UTC.
+    function formatDate(value) {
+      const date = new Date(String(value).replace(' ', 'T') + 'Z');
+      if (isNaN(date)) return CineVerse.escapeHtml(value);
+      return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function renderReviews(reviews) {
+      const list = document.getElementById('reviewsList');
+      if (!reviews.length) {
+        list.innerHTML = '<p style="color:#666;">No reviews yet. Be the first.</p>';
+        return;
+      }
+      list.innerHTML = reviews.map(r => `
+        <div class="review-card mb-3">
+          <div class="d-flex align-items-start">
+            <div class="review-avatar mr-3" style="background:#e50914;">${CineVerse.escapeHtml(r.author.charAt(0).toUpperCase())}</div>
+            <div style="flex:1;min-width:0;">
+              <div class="d-flex justify-content-between align-items-start flex-wrap">
+                <div>
+                  <strong style="font-size:0.95rem;">${CineVerse.escapeHtml(r.author)}</strong>
+                  <span class="d-block review-stars mt-1 text-gold">${CineVerse.stars(r.rating)}</span>
+                </div>
+                <div class="text-right">
+                  <div style="font-size:0.8rem;color:var(--primary);font-weight:600;">${r.rating}/10</div>
+                  <div class="review-date">${formatDate(r.createdAt)}</div>
+                </div>
+              </div>
+              <p class="review-text mt-2">${CineVerse.escapeHtml(r.body)}</p>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderMovie(movie, reviews) {
+      currentMovie = movie;
+      document.title = movie.title + ' - CineVerse';
+      document.getElementById('backdropImg').src = movie.poster;
+      document.getElementById('backdropImg').alt = movie.title + ' backdrop';
+      document.getElementById('posterImg').src = movie.poster;
+      document.getElementById('posterImg').alt = movie.title + ' poster';
+      document.getElementById('genreTags').innerHTML = '<span class="genre-tag">' + CineVerse.escapeHtml(movie.genre) + '</span>';
+      document.getElementById('movieTitle').textContent = movie.title.toUpperCase();
+      document.getElementById('movieMeta').textContent =
+        movie.year + ' · ' + CineVerse.runtimeLabel(movie.runtime) + ' · ' + movie.language;
+      document.getElementById('bigRating').textContent = movie.rating.toFixed(1);
+      document.getElementById('bigStars').innerHTML = CineVerse.stars(movie.rating);
+      document.getElementById('movieSynopsis').textContent = movie.synopsis;
+      document.getElementById('infoDirector').textContent = movie.director;
+      document.getElementById('infoCast').textContent = movie.cast;
+      document.getElementById('infoRelease').textContent = new Date(movie.releaseDate + 'T00:00:00')
+        .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('infoLanguage').textContent = movie.language;
+      document.getElementById('infoBoxOffice').textContent = movie.boxOffice || 'Not recorded';
+
+      if (movie.trailer) {
+        document.getElementById('trailerSection').style.display = 'block';
+        document.querySelector('#trailerVideo source').src = movie.trailer;
+        document.getElementById('trailerVideo').load();
+      }
+      if (movie.soundtrack) {
+        document.getElementById('soundtrackSection').style.display = 'block';
+        document.getElementById('soundtrackTitle').textContent = movie.soundtrack.title;
+        document.getElementById('soundtrackArtist').textContent = movie.soundtrack.artist + ' · ' + movie.title + ' OST';
+        document.querySelector('#soundtrackAudio source').src = movie.soundtrack.file;
+        document.getElementById('soundtrackAudio').load();
+      }
+      renderReviews(reviews);
+    }
+
+    function renderSimilar(movie, all) {
+      const similar = all.filter(m => m.slug !== movie.slug && (m.genre === movie.genre || m.director === movie.director)).slice(0, 4);
+      document.getElementById('similarRow').innerHTML = similar.map(m => `
+        <div class="col-6 col-md-3 mb-3">
+          <a href="movie-detail.html?movie=${encodeURIComponent(m.slug)}" style="text-decoration:none;color:inherit;">
+            <div class="movie-card">
+              <div style="height:200px;overflow:hidden;">
+                <img src="${CineVerse.escapeHtml(m.poster)}" alt="${CineVerse.escapeHtml(m.title)}" style="width:100%;height:100%;object-fit:cover;display:block;">
+              </div>
+              <div class="movie-card-body">
+                <div class="movie-card-title">${CineVerse.escapeHtml(m.title)}</div>
+                <div class="movie-card-meta">${CineVerse.escapeHtml(m.genre)} · ${m.year}</div>
+              </div>
+            </div>
+          </a>
+        </div>`).join('');
+    }
+
+    CineVerse.loadMovie(slug).then(result => {
+      apiLive = result.source !== 'snapshot';
+      renderMovie(result.movie, result.reviews || []);
+      return CineVerse.loadMovies().then(all => renderSimilar(result.movie, all.movies));
+    }).catch(() => {
+      document.getElementById('movieTitle').textContent = 'MOVIE NOT FOUND';
+      document.getElementById('movieMeta').textContent = 'That film is not in the catalogue.';
+      document.getElementById('movieSynopsis').textContent = '';
+      document.getElementById('reviewsList').innerHTML = '';
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', function () {
+      if (!currentMovie) return;
+      const saved = JSON.parse(localStorage.getItem('cineverse-saved') || '[]');
+      if (saved.indexOf(currentMovie.slug) === -1) saved.push(currentMovie.slug);
+      localStorage.setItem('cineverse-saved', JSON.stringify(saved));
+      this.innerHTML = '<i class="fas fa-check mr-1"></i>Saved';
+    });
+
+    document.getElementById('reviewSubmit').addEventListener('click', function () {
+      const err = document.getElementById('reviewFormError');
+      const ok = document.getElementById('reviewFormSuccess');
+      err.style.display = 'none';
+      ok.style.display = 'none';
+
+      if (!currentMovie) return;
+      if (!apiLive) {
+        err.textContent = 'Reviews need the API. Start it with "npm start" in the server folder, then reload.';
+        err.style.display = 'block';
+        return;
+      }
+
+      const payload = {
+        author: document.getElementById('reviewAuthor').value,
+        rating: Number(document.getElementById('reviewRating').value),
+        body: document.getElementById('reviewBody').value,
+      };
+
+      CineVerse.api('/api/movies/' + encodeURIComponent(currentMovie.slug) + '/reviews', { method: 'POST', body: payload })
+        .then(() => CineVerse.api('/api/movies/' + encodeURIComponent(currentMovie.slug)))
+        .then(data => {
+          renderReviews(data.reviews);
+          document.getElementById('reviewAuthor').value = '';
+          document.getElementById('reviewBody').value = '';
+          ok.textContent = 'Review posted.';
+          ok.style.display = 'block';
+        })
+        .catch(e => {
+          err.textContent = e.message;
+          err.style.display = 'block';
+        });
+    });
   </script>
-  
 </body>
 </html>
